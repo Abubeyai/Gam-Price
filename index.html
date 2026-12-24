@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DalasiWatch GM — The Gambia's Live Fair-Price &amp; Reality Check</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root {
+      --background: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --foreground: #0f172a;
+      --muted-foreground: #64748b;
+      --primary: #0c1c8c;
+      --primary-foreground: #ffffff;
+      --success: #15803d;
+      --warning: #b45309;
+      --error: #dc2626;
+      --chart-1: #0c1c8c;
+      --chart-2: #15803d;
+      --chart-3: #0284c7;
+      --chart-4: #d97706;
+      --chart-5: #dc2626;
+      --chart-6: #475569;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #0b1220;
+        --card: #111a2e;
+        --border: #23304d;
+        --foreground: #f1f5f9;
+        --muted-foreground: #94a3b8;
+        --primary: #3b82f6;
+        --primary-foreground: #ffffff;
+        --success: #22c55e;
+        --warning: #f59e0b;
+        --error: #f87171;
+        --chart-1: #3b82f6;
+        --chart-2: #22c55e;
+        --chart-3: #38bdf8;
+        --chart-4: #f59e0b;
+        --chart-5: #f87171;
+        --chart-6: #94a3b8;
+      }
+    }
+    .gm-stripe {
+      height: 4px;
+      background: linear-gradient(
+        to right,
+        #ce1126 0%, #ce1126 30%,
+        #ffffff 30%, #ffffff 35%,
+        #0c1c8c 35%, #0c1c8c 65%,
+        #ffffff 65%, #ffffff 70%,
+        #3a7728 70%, #3a7728 100%
+      );
+    }
+    .tab-btn {
+      position: relative;
+      transition: color 0.15s ease, background-color 0.15s ease;
+    }
+    .tab-btn[aria-selected="true"] {
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+    }
+    .tab-btn[aria-selected="false"]:hover {
+      background-color: var(--card);
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .fade-in {
+      animation: fadeIn 0.2s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Hide scrollbar on horizontal tab strip while keeping scrollability */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    input[type="range"] {
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen m-0 p-0">
+  <!-- Subtle National Heritage Accent Bar -->
+  <div class="gm-stripe w-full"></div>
+
+  <!-- Top Header -->
+  <header class="border-b border-[var(--border)] bg-[var(--card)]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div class="min-w-0">
+        <div class="flex items-center gap-2.5 flex-wrap">
+          <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-[var(--foreground)]">DalasiWatch <span class="text-[var(--primary)]">GM</span></h1>
+          <span id="live-badge" class="inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-0.5 rounded-full bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)]">
+            <span class="w-1.5 h-1.5 rounded-full bg-[var(--success)]"></span>
+            Dec 2026 Verified Data
+          </span>
+        </div>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-0.5">
+          Check what you should actually pay for Cashpower, fuel, transport, mobile data &amp; remittances in The Gambia.
+        </p>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="btn-open-share" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
+          Share Reality Card
+        </button>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 pb-3">
+      <nav class="flex gap-1.5 overflow-x-auto no-scrollbar whitespace-nowrap" role="tablist" aria-label="DalasiWatch Modules">
+        <button class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium text-[var(--muted-foreground)] border border-transparent cursor-pointer shrink-0" role="tab" aria-selected="true" data-tab="pulse">
+          Pulse &amp; Overview
+        </button>
+        <button class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium text-[var(--muted-foreground)] border border-transparent cursor-pointer shrink-0" role="tab" aria-selected="false" data-tab="cashpower">
+          Cashpower Lab
+        </button>
+        <button class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium text-[var(--muted-foreground)] border border-transparent cursor-pointer shrink-0" role="tab" aria-selected="false" data-tab="fuel">
+          Fuel &amp; Fare Check
+        </button>
+        <button class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium text-[var(--muted-foreground)] border border-transparent cursor-pointer shrink-0" role="tab" aria-selected="false" data-tab="data">
+          Data &amp; PURA Cap
+        </button>
+        <button class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium text-[var(--muted-foreground)] border border-transparent cursor-pointer shrink-0" role="tab" aria-selected="false" data-tab="market">
+          Market &amp; Diaspora
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-5 space-y-6">
+    <!-- ==================== TAB 1: PULSE & OVERVIEW ==================== -->
+    <section id="tab-pulse" class="tab-panel space-y-6 fade-in">
+      <!-- Verified Snapshot KPI Strip -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4">
+          <p class="text-xs text-[var(--muted-foreground)]">Cashpower (Domestic)</p>
+          <p class="text-xl sm:text-2xl font-bold tabular-nums mt-1">D13.85<span class="text-xs font-normal text-[var(--muted-foreground)]">/kWh</span></p>
+          <p class="text-xs text-[var(--success)] mt-1.5 font-medium">PURA Verified Tariff</p>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4">
+          <p class="text-xs text-[var(--muted-foreground)]">Diesel / Petrol Pump</p>
+          <p class="text-xl sm:text-2xl font-bold tabular-nums mt-1">D120 <span class="text-sm font-semibold text-[var(--muted-foreground)]">/ D109.8</span></p>
+          <p class="text-xs text-[var(--error)] mt-1.5 font-medium">+41.8% Diesel vs Jan 2026</p>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4">
+          <p class="text-xs text-[var(--muted-foreground)]">Mobile Data Ceiling</p>
+          <p class="text-xl sm:text-2xl font-bold tabular-nums mt-1">D75<span class="text-xs font-normal text-[var(--muted-foreground)]">/GB max</span></p>
+          <p class="text-xs text-[var(--success)] mt-1.5 font-medium">Down from D130/GB + rollover</p>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4">
+          <p class="text-xs text-[var(--muted-foreground)]">CBG Official FX (Dec 22)</p>
+          <p class="text-xl sm:text-2xl font-bold tabular-nums mt-1">D72.78<span class="text-xs font-normal text-[var(--muted-foreground)]">/USD</span></p>
+          <p class="text-xs text-[var(--muted-foreground)] mt-1.5">€1 = D83.81 · £1 = D95.89</p>
+        </div>
+      </div>
+
+      <!-- Why This Exists + Live Household Summary -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <div class="lg:col-span-2 bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-4">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <h2 class="text-base sm:text-lg font-bold">2026 Gambia Cost-of-Living Shock at a Glance</h2>
+              <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-1">
+                Key everyday price benchmarks pulled from official Gambian releases and public utility notices.
+              </p>
+            </div>
+            <span class="text-xs font-mono px-2 py-1 rounded bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)] shrink-0">
+              CPI: 188.45 (Nov '26)
+            </span>
+          </div>
+
+          <!-- Inline SVG Comparison Chart: Jan 2026 vs Dec 2026 Fuel + Pre/Post PURA Data -->
+          <div id="pulse-chart" class="w-full overflow-x-auto"></div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-[var(--border)] text-xs">
+            <div>
+              <span class="text-[var(--muted-foreground)]">Food Inflation Index</span>
+              <p class="font-bold text-sm tabular-nums mt-0.5">210.32 <span class="text-xs font-normal text-[var(--muted-foreground)]">(Jan '20=100)</span></p>
+            </div>
+            <div>
+              <span class="text-[var(--muted-foreground)]">Annual Headline Inflation</span>
+              <p class="font-bold text-sm tabular-nums mt-0.5">6.3% <span class="text-xs font-normal text-[var(--muted-foreground)]">(GBoS Nov '26)</span></p>
+            </div>
+            <div>
+              <span class="text-[var(--muted-foreground)]">50kg Rice (Jah Oil Ref.)</span>
+              <p class="font-bold text-sm tabular-nums mt-0.5">D1,650–D1,700 <span class="text-xs font-normal text-[var(--muted-foreground)]">(Jan '26)</span></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Interactive Tool Launcher -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 flex flex-col justify-between space-y-4">
+          <div class="space-y-2.5">
+            <h2 class="text-base font-bold">Your Current Reality Score</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">
+              Adjust any tab to update your personal monthly snapshot automatically.
+            </p>
+            <div class="space-y-2 pt-2">
+              <div class="flex justify-between items-center text-xs py-1.5 border-b border-[var(--border)]">
+                <span class="text-[var(--muted-foreground)]">Est. Monthly Cashpower</span>
+                <span id="summary-cashpower" class="font-bold tabular-nums">—</span>
+              </div>
+              <div class="flex justify-between items-center text-xs py-1.5 border-b border-[var(--border)]">
+                <span class="text-[var(--muted-foreground)]">Est. Monthly Market Basket</span>
+                <span id="summary-basket" class="font-bold tabular-nums">—</span>
+              </div>
+              <div class="flex justify-between items-center text-xs py-1.5 border-b border-[var(--border)]">
+                <span class="text-[var(--muted-foreground)]">Monthly FX Remittance Loss</span>
+                <span id="summary-fx-loss" class="font-bold tabular-nums text-[var(--error)]">—</span>
+              </div>
+              <div class="flex justify-between items-center text-sm pt-2">
+                <span class="font-semibold">Combined Monthly Outflow</span>
+                <span id="summary-total" class="font-bold tabular-nums text-[var(--primary)]">—</span>
+              </div>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button data-jump="cashpower" class="px-3 py-2 rounded-lg text-xs font-semibold bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] transition cursor-pointer">
+              Audit Cashpower →
+            </button>
+            <button data-jump="data" class="px-3 py-2 rounded-lg text-xs font-semibold bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] transition cursor-pointer">
+              Check Data Cap →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fact-Check & Recent Headlines Radar -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-[var(--success)]">Fact Check · Electricity</span>
+            <span class="text-xs text-[var(--muted-foreground)]">Malagen / PURA</span>
+          </div>
+          <p class="text-sm font-semibold">Did Cashpower quietly go up?</p>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+            Viral social posts claimed Cashpower tariffs rose due to the fuel crisis. Verified tariff remains <strong class="text-[var(--foreground)]">D13.85/kWh</strong> for domestic prepaid. Always verify against PURA's published schedule.
+          </p>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-[var(--warning)]">Live Flashpoint · Transport</span>
+            <span class="text-xs text-[var(--muted-foreground)]">Foroyaa Dec 23</span>
+          </div>
+          <p class="text-sm font-semibold">Drivers vs. Commuters Over Fares</p>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+            Commuters are demanding enforcement against festive fare hikes, while drivers point to pump prices hitting <strong class="text-[var(--foreground)]">D120/L Diesel</strong> and <strong class="text-[var(--foreground)]">D109.80/L Petrol</strong>.
+          </p>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-[var(--primary)]">Consumer Win · Telecoms</span>
+            <span class="text-xs text-[var(--muted-foreground)]">PURA 2026 Rule</span>
+          </div>
+          <p class="text-sm font-semibold">D75/GB Cap + 30-Day Rollover</p>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+            Following public outcry, PURA replaced the D50 floor with a <strong class="text-[var(--foreground)]">D75/GB ceiling</strong> (down from D130/GB) and mandated unused data rollover when resubscribing within 30 days.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: CASHPOWER LAB ==================== -->
+    <section id="tab-cashpower" class="tab-panel hidden space-y-5 fade-in">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <!-- Left: Budget & Meter Calculator -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-4">
+          <div>
+            <h2 class="text-base font-bold">Cashpower Credit Calculator</h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Using PURA's published 2026 tariff schedule.</p>
+          </div>
+          <div class="space-y-3">
+            <label class="block text-xs font-medium text-[var(--muted-foreground)]">
+              Tariff Category
+              <select id="cp-tariff" class="mt-1 w-full rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] px-3 py-2 text-sm">
+                <option value="13.85">Domestic Prepaid / Cashpower (D13.85/kWh)</option>
+                <option value="14.65">Domestic Credit Meter Avg (D13.85–15.46/kWh)</option>
+                <option value="13.89">Agriculture (D13.89/kWh)</option>
+                <option value="14.90">Commercial (D14.90/kWh)</option>
+                <option value="15.90">Hotel / Industrial (D15.90/kWh)</option>
+                <option value="16.20">Central Govt / Area Council (D16.20/kWh)</option>
+              </select>
+            </label>
+            <label class="block text-xs font-medium text-[var(--muted-foreground)]">
+              Cashpower Purchase Amount (GMD)
+              <input id="cp-budget" type="number" min="50" step="50" value="1500" class="mt-1 w-full rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] px-3 py-2 text-sm font-mono tabular-nums" />
+            </label>
+            <div class="flex flex-wrap gap-1.5">
+              <button data-cp-preset="500" class="px-2.5 py-1 rounded text-xs bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">D500</button>
+              <button data-cp-preset="1000" class="px-2.5 py-1 rounded text-xs bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">D1,000</button>
+              <button data-cp-preset="2000" class="px-2.5 py-1 rounded text-xs bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">D2,000</button>
+              <button data-cp-preset="5000" class="px-2.5 py-1 rounded text-xs bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">D5,000</button>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-[var(--border)] space-y-2.5">
+            <div class="flex justify-between items-baseline">
+              <span class="text-xs text-[var(--muted-foreground)]">Units you should get</span>
+              <span id="cp-units" class="text-2xl font-bold tabular-nums text-[var(--primary)]">108.3 kWh</span>
+            </div>
+            <div class="flex justify-between items-baseline">
+              <span class="text-xs text-[var(--muted-foreground)]">Est. days until D0</span>
+              <span id="cp-days" class="text-lg font-bold tabular-nums">12.4 days</span>
+            </div>
+            <div class="flex justify-between items-baseline">
+              <span class="text-xs text-[var(--muted-foreground)]">Your simulated daily burn</span>
+              <span id="cp-daily-cost" class="text-sm font-semibold tabular-nums">D121 / day</span>
+            </div>
+            <div class="flex justify-between items-baseline">
+              <span class="text-xs text-[var(--muted-foreground)]">Est. 30-day Cashpower bill</span>
+              <span id="cp-monthly-cost" class="text-sm font-semibold tabular-nums">D3,630 / mo</span>
+            </div>
+          </div>
+
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs text-[var(--muted-foreground)]">
+            <strong class="text-[var(--foreground)]">Note:</strong> Actual meter units can vary slightly if service charges, arrears, or VAT apply on credit accounts. NAWEC fault hotline: <span class="font-mono text-[var(--foreground)]">1669</span>.
+          </div>
+        </div>
+
+        <!-- Right: Appliance Burn Simulator -->
+        <div class="lg:col-span-2 bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div>
+              <h2 class="text-base font-bold">What's Silently Eating Your Cashpower?</h2>
+              <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Slide daily hours for each appliance in your compound to see its exact monthly Dalasi cost.</p>
+            </div>
+            <button id="btn-cp-saver" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--background)] hover:border-[var(--success)] text-[var(--foreground)] transition cursor-pointer shrink-0">
+              Try Saver Mode
+            </button>
+          </div>
+
+          <div id="appliance-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+          <!-- Visual Bar Breakdown -->
+          <div class="pt-3 border-t border-[var(--border)]">
+            <div class="flex items-center justify-between text-xs mb-2">
+              <span class="font-semibold">Monthly Cost Share by Appliance</span>
+              <span id="cp-top-drain" class="text-[var(--warning)] font-medium">Top drain: —</span>
+            </div>
+            <div id="cp-breakdown-chart" class="w-full"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Solar Payback Reality Check -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-4 border-b border-[var(--border)]">
+          <div>
+            <h2 class="text-base font-bold">The Gambia Solar Payback Reality Check</h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">With ~5.6 kWh/m²/day peak sun hours across Greater Banjul &amp; upcountry, see if solar beats your NAWEC bill.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 shrink-0">
+            <label class="text-xs text-[var(--muted-foreground)] flex items-center gap-1.5">
+              Town:
+              <select id="solar-town" class="rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] px-2 py-1 text-xs">
+                <option value="Banjul">Banjul</option>
+                <option value="Serrekunda">Serrekunda</option>
+                <option value="Brikama">Brikama</option>
+                <option value="Farafenni">Farafenni</option>
+                <option value="Basse">Basse</option>
+              </select>
+            </label>
+            <label class="text-xs text-[var(--muted-foreground)] flex items-center gap-2 shrink-0">
+              Coverage: <span id="solar-pct-label" class="font-bold text-[var(--foreground)] tabular-nums">70%</span>
+              <input id="solar-pct" type="range" min="30" max="100" step="5" value="70" class="w-24" />
+            </label>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 pt-4">
+          <div>
+            <span class="text-xs text-[var(--muted-foreground)]">Recommended System</span>
+            <p id="solar-size" class="text-lg font-bold tabular-nums mt-0.5">2.0 kWp</p>
+          </div>
+          <div>
+            <span class="text-xs text-[var(--muted-foreground)]">Est. Turnkey Cost*</span>
+            <p id="solar-cost" class="text-lg font-bold tabular-nums mt-0.5">D145,000</p>
+          </div>
+          <div>
+            <span class="text-xs text-[var(--muted-foreground)]">Monthly NAWEC Saved</span>
+            <p id="solar-savings" class="text-lg font-bold tabular-nums text-[var(--success)] mt-0.5">D2,541/mo</p>
+          </div>
+          <div>
+            <span class="text-xs text-[var(--muted-foreground)]">Est. Break-Even</span>
+            <p id="solar-payback" class="text-lg font-bold tabular-nums text-[var(--primary)] mt-0.5">4.8 yrs</p>
+          </div>
+        </div>
+        <p class="text-xs text-[var(--muted-foreground)] mt-3">
+          *Illustrative estimate using ~D72/Wp installed (panels + inverter + battery). Actual quotes in Kombo/Banjul vary by battery type (lithium vs. lead-acid).
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: FUEL & FARE CHECK ==================== -->
+    <section id="tab-fuel" class="tab-panel hidden space-y-5 fade-in">
+      <!-- Fuel Price Jump Banner -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <div class="lg:col-span-2 bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base font-bold">Pump Price Surge: Jan 2026 vs. Dec 2026</h2>
+              <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Verified Ministry/GlobalPetrolPrices retail figures driving today's commuter vs. driver clash.</p>
+            </div>
+            <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-[var(--background)] border border-[var(--border)] text-[var(--error)]">
+              Dec 21, 2026
+            </span>
+          </div>
+          <div id="fuel-chart" class="w-full overflow-x-auto"></div>
+          <p class="text-xs text-[var(--muted-foreground)]">
+            Sources: Jan 1, 2026 (The Point / West Coast Radio: Diesel D84.60, Petrol D81.50); Dec 21, 2026 (GlobalPetrolPrices: Diesel D120.00, Petrol D109.80). In April 2026, the govt also approved D5 GBA / up to D15 Foni temporary fare adjustments.
+          </p>
+        </div>
+
+        <!-- Commuter vs Driver Trip Simulator -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-3.5">
+          <div>
+            <h2 class="text-base font-bold">Fair-Fare Reality Simulator</h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">See BOTH sides: fuel cost for the driver vs. what passengers pay.</p>
+          </div>
+          <label class="block text-xs font-medium text-[var(--muted-foreground)]">
+            Route
+            <select id="fare-route" class="mt-1 w-full rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] px-3 py-2 text-sm">
+              <option value="serrekunda_banjul">Serrekunda ↔ Banjul (14 km)</option>
+              <option value="serrekunda_brikama">Serrekunda ↔ Brikama (22 km)</option>
+              <option value="serrekunda_bakau">Serrekunda ↔ Bakau (7 km)</option>
+              <option value="airport_kololi">Airport ↔ Kololi / Senegambia (21 km)</option>
+              <option value="airport_banjul">Airport ↔ Banjul (27 km)</option>
+              <option value="short_local">Short Local Hop / Gelegele (4 km)</option>
+              <option value="banjul_farafenni">Banjul ↔ Farafenni (115 km)</option>
+              <option value="banjul_basse">Banjul ↔ Basse (360 km)</option>
+            </select>
+          </label>
+          <div class="grid grid-cols-2 gap-2.5">
+            <label class="block text-xs font-medium text-[var(--muted-foreground)]">
+              Fuel Type
+              <select id="fare-fuel" class="mt-1 w-full rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] px-2.5 py-2 text-xs">
+                <option value="109.80">Petrol (D109.80/L)</option>
+                <option value="120.00">Diesel (D120.00/L)</option>
+              </select>
+            </label>
+            <label class="block text-xs font-medium text-[var(--muted-foreground)]">
+              Car Efficiency
+              <select id="fare-eff" class="mt-1 w-full rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] px-2.5 py-2 text-xs">
+                <option value="9">City Traffic (9 km/L)</option>
+                <option value="11" selected>Normal Taxi (11 km/L)</option>
+                <option value="14">Highway (14 km/L)</option>
+              </select>
+            </label>
+          </div>
+          <label class="block text-xs font-medium text-[var(--muted-foreground)]">
+            Shared Passengers: <span id="fare-pax-label" class="font-bold text-[var(--foreground)] tabular-nums">4</span>
+            <input id="fare-pax" type="range" min="1" max="14" value="4" class="w-full mt-1" />
+          </label>
+
+          <div class="pt-3 border-t border-[var(--border)] space-y-2 text-xs">
+            <div class="flex justify-between">
+              <span class="text-[var(--muted-foreground)]">Actual Fuel Cost (one way)</span>
+              <span id="fare-fuel-cost" class="font-bold tabular-nums">—</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-[var(--muted-foreground)]">Fuel Cost per Passenger</span>
+              <span id="fare-fuel-pax" class="font-bold tabular-nums">—</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-[var(--muted-foreground)]">2025 Baseline Fare (shared)*</span>
+              <span id="fare-base" class="font-semibold tabular-nums">—</span>
+            </div>
+            <div class="flex justify-between items-baseline pt-1 border-t border-[var(--border)]">
+              <span class="font-semibold">Est. Fair Dec '26 Fare</span>
+              <span id="fare-fair" class="text-base font-bold tabular-nums text-[var(--primary)]">—</span>
+            </div>
+            <p id="fare-note" class="text-xs text-[var(--muted-foreground)] pt-1 leading-relaxed"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Full Route Reference Table -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden">
+        <div class="px-5 py-4 border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-bold">Quick Fare Benchmark Table (Yellow Taxi &amp; Highway)</h3>
+            <p class="text-xs text-[var(--muted-foreground)]">*Baselines from AccessGambia 2025 estimates + April 2026 D5/D15 fuel adjustment. Always confirm before boarding.</p>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left">
+            <thead class="bg-[var(--background)] text-[var(--muted-foreground)] border-b border-[var(--border)]">
+              <tr>
+                <th class="px-4 py-2.5 font-semibold">Route</th>
+                <th class="px-4 py-2.5 font-semibold">Dist.</th>
+                <th class="px-4 py-2.5 font-semibold">Shared Baseline</th>
+                <th class="px-4 py-2.5 font-semibold">Town Trip / Charter</th>
+                <th class="px-4 py-2.5 font-semibold">Fuel Only (11 km/L)</th>
+              </tr>
+            </thead>
+            <tbody id="fare-table-body" class="divide-y divide-[var(--border)]"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: DATA & PURA CAP ==================== -->
+    <section id="tab-data" class="tab-panel hidden space-y-5 fade-in">
+      <!-- Instant Bundle Compliance Checker -->
+      <div class="grid grid-cols-1 lg:grid-cols-5 gap-4">
+        <div class="lg:col-span-2 bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-4">
+          <div>
+            <h2 class="text-base font-bold">Check Any Data Bundle vs. PURA Cap</h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
+              PURA caps mobile data at <strong class="text-[var(--foreground)]">D75/GB</strong> (effective 2026). Enter any USSD offer to see if you're getting a fair deal.
+            </p>
+          </div>
+          <div class="space-y-3">
+            <label class="block text-xs font-medium text-[var(--muted-foreground)]">
+              Bundle Price (GMD)
+              <input id="data-price" type="number" min="1" value="90" class="mt-1 w-full rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] px-3 py-2 text-sm font-mono tabular-nums" />
+            </label>
+            <div class="grid grid-cols-3 gap-2">
+              <label class="col-span-2 block text-xs font-medium text-[var(--muted-foreground)]">
+                Data Size
+                <input id="data-size" type="number" min="1" value="1500" class="mt-1 w-full rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] px-3 py-2 text-sm font-mono tabular-nums" />
+              </label>
+              <label class="block text-xs font-medium text-[var(--muted-foreground)]">
+                Unit
+                <select id="data-unit" class="mt-1 w-full rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] px-2 py-2 text-sm">
+                  <option value="MB" selected>MB</option>
+                  <option value="GB">GB</option>
+                </select>
+              </label>
+            </div>
+            <label class="block text-xs font-medium text-[var(--muted-foreground)]">
+              Validity (Days)
+              <input id="data-days" type="number" min="1" value="30" class="mt-1 w-full rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] px-3 py-2 text-sm font-mono tabular-nums" />
+            </label>
+          </div>
+
+          <div id="data-verdict-box" class="rounded-xl p-4 border border-[var(--border)] bg-[var(--background)] space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs text-[var(--muted-foreground)]">Effective Rate</span>
+              <span id="data-verdict-badge" class="text-xs font-bold px-2 py-0.5 rounded-full">FAIR</span>
+            </div>
+            <p id="data-per-gb" class="text-3xl font-bold tabular-nums">D60.00<span class="text-sm font-normal text-[var(--muted-foreground)]">/GB</span></p>
+            <p id="data-verdict-detail" class="text-xs text-[var(--muted-foreground)] leading-relaxed"></p>
+          </div>
+        </div>
+
+        <!-- Real Published Bundles Comparison Table -->
+        <div class="lg:col-span-3 bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden flex flex-col">
+          <div class="px-5 py-4 border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-bold">Real Published Bundles Ranked by D/GB</h3>
+              <p class="text-xs text-[var(--muted-foreground)]">Sourced from Africell &amp; Comium public bundle pages. Notice legacy pages above D75/GB.</p>
+            </div>
+            <div class="flex gap-1.5">
+              <button data-op-filter="all" class="op-filter px-2.5 py-1 rounded text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">All</button>
+              <button data-op-filter="Africell" class="op-filter px-2.5 py-1 rounded text-xs font-medium bg-[var(--background)] border border-[var(--border)] cursor-pointer">Africell</button>
+              <button data-op-filter="Comium" class="op-filter px-2.5 py-1 rounded text-xs font-medium bg-[var(--background)] border border-[var(--border)] cursor-pointer">Comium</button>
+            </div>
+          </div>
+          <div class="overflow-x-auto flex-1">
+            <table class="w-full text-xs text-left">
+              <thead class="bg-[var(--background)] text-[var(--muted-foreground)] border-b border-[var(--border)]">
+                <tr>
+                  <th class="px-4 py-2.5 font-semibold">Operator / Plan</th>
+                  <th class="px-4 py-2.5 font-semibold">Data</th>
+                  <th class="px-4 py-2.5 font-semibold">Price</th>
+                  <th class="px-4 py-2.5 font-semibold">Validity</th>
+                  <th class="px-4 py-2.5 font-semibold">D / GB</th>
+                  <th class="px-4 py-2.5 font-semibold">vs D75 Cap</th>
+                </tr>
+              </thead>
+              <tbody id="bundle-table-body" class="divide-y divide-[var(--border)]"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Consumer Rights Strip -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4">
+          <p class="text-xs font-bold text-[var(--primary)]">1. Maximum Price Ceiling</p>
+          <p class="text-xs text-[var(--muted-foreground)] mt-1 leading-relaxed">
+            No operator may charge more than <strong class="text-[var(--foreground)]">D75 per 1GB</strong> for standalone mobile data under PURA's 2026 determination.
+          </p>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4">
+          <p class="text-xs font-bold text-[var(--primary)]">2. Unused Data Rollover</p>
+          <p class="text-xs text-[var(--muted-foreground)] mt-1 leading-relaxed">
+            For the first time in The Gambia, unused data <strong class="text-[var(--foreground)]">must roll over</strong> when you resubscribe within 30 days.
+          </p>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4">
+          <p class="text-xs font-bold text-[var(--primary)]">3. On-Net Voice Cap</p>
+          <p class="text-xs text-[var(--muted-foreground)] mt-1 leading-relaxed">
+            On-net calls are capped at <strong class="text-[var(--foreground)]">D2.40/min</strong>. Off-net price is on-net plus termination rate (D0.40 stepping down).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: MARKET & DIASPORA ==================== -->
+    <section id="tab-market" class="tab-panel hidden space-y-5 fade-in">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <!-- Monthly Household Market Basket -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-4">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <h2 class="text-base font-bold">Monthly Household Basket Builder</h2>
+              <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Edit any price to match your local market (Serrekunda, Brikama, Bakoteh, Basse).</p>
+            </div>
+            <div class="text-right shrink-0">
+              <span class="text-xs text-[var(--muted-foreground)]">Monthly Total</span>
+              <p id="basket-total" class="text-xl font-bold tabular-nums text-[var(--primary)]">D0</p>
+            </div>
+          </div>
+
+          <div id="basket-items" class="space-y-2.5"></div>
+
+          <div class="pt-3 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span class="text-[var(--muted-foreground)]">
+              In USD (CBG D72.78): <strong id="basket-usd" class="text-[var(--foreground)] tabular-nums">$0</strong>
+            </span>
+            <span class="text-[var(--muted-foreground)]">
+              In GBP (CBG D95.89): <strong id="basket-gbp" class="text-[var(--foreground)] tabular-nums">£0</strong>
+            </span>
+            <span class="text-[var(--muted-foreground)]">
+              In EUR (CBG D83.81): <strong id="basket-eur" class="text-[var(--foreground)] tabular-nums">€0</strong>
+            </span>
+          </div>
+        </div>
+
+        <!-- Diaspora Remittance Markup Reality Check -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-4">
+          <div>
+            <h2 class="text-base font-bold">Diaspora Remittance Hidden-Fee Detector</h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
+              Compare what you lose to FX markups vs. the <strong class="text-[var(--foreground)]">CBG Dec 22, 2026 official rate</strong>.
+            </p>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <label class="block text-xs font-medium text-[var(--muted-foreground)]">
+              Amount Sent
+              <input id="remit-amount" type="number" min="10" step="10" value="300" class="mt-1 w-full rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] px-3 py-2 text-sm font-mono tabular-nums" />
+            </label>
+            <label class="block text-xs font-medium text-[var(--muted-foreground)]">
+              Currency
+              <select id="remit-currency" class="mt-1 w-full rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] px-3 py-2 text-sm">
+                <option value="GBP" selected>GBP (£1 = D95.89)</option>
+                <option value="EUR">EUR (€1 = D83.81)</option>
+                <option value="USD">USD ($1 = D72.78)</option>
+                <option value="CHF">CHF (1 = D87.31)</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="space-y-3">
+            <label class="block text-xs font-medium text-[var(--muted-foreground)]">
+              Provider FX Markup (% below CBG rate): <span id="remit-markup-label" class="font-bold text-[var(--foreground)] tabular-nums">8.8%</span>
+              <input id="remit-markup" type="range" min="0" max="18" step="0.2" value="8.8" class="w-full mt-1" />
+              <span class="block text-xs text-[var(--muted-foreground)] mt-0.5">RemitFinder 5-yr UK→Gambia avg markup is <strong class="text-[var(--foreground)]">8.83%</strong> (range: ~4.5% best to 21.6% worst).</span>
+            </label>
+            <label class="block text-xs font-medium text-[var(--muted-foreground)]">
+              Upfront Transfer Fee (in send currency)
+              <input id="remit-fee" type="number" min="0" step="0.5" value="2.99" class="mt-1 w-full rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] px-3 py-2 text-sm font-mono tabular-nums" />
+            </label>
+          </div>
+
+          <div class="rounded-xl p-4 bg-[var(--background)] border border-[var(--border)] space-y-2.5">
+            <div class="flex justify-between text-xs">
+              <span class="text-[var(--muted-foreground)]">CBG Mid-Market Value</span>
+              <span id="remit-official" class="font-semibold tabular-nums">—</span>
+            </div>
+            <div class="flex justify-between text-xs">
+              <span class="text-[var(--muted-foreground)]">Family Actually Receives</span>
+              <span id="remit-received" class="font-bold text-sm tabular-nums text-[var(--success)]">—</span>
+            </div>
+            <div class="flex justify-between items-baseline pt-2 border-t border-[var(--border)]">
+              <span class="text-xs font-semibold text-[var(--error)]">Lost to Hidden FX + Fee</span>
+              <span id="remit-lost" class="text-lg font-bold tabular-nums text-[var(--error)]">—</span>
+            </div>
+            <div id="remit-equivalent" class="text-xs text-[var(--muted-foreground)] pt-1 leading-relaxed"></div>
+          </div>
+
+          <div class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+            <strong class="text-[var(--foreground)]">What this transfer buys back home:</strong>
+            <span id="remit-purchasing"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- CBG Reference Rates Table -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-wrap items-center justify-between gap-4 text-xs">
+        <span class="font-semibold">CBG Official Valuation Rates (Dec 22, 2026)</span>
+        <div class="flex flex-wrap gap-4 tabular-nums">
+          <span><strong>USD:</strong> D72.78</span>
+          <span><strong>EUR:</strong> D83.81</span>
+          <span><strong>GBP:</strong> D95.89</span>
+          <span><strong>CHF:</strong> D87.31</span>
+          <span class="text-[var(--muted-foreground)]">Source: cbg.gm</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shareable Reality Card Modal -->
+  <div id="share-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl max-w-md w-full p-5 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold">Your Shareable Reality Card</h3>
+        <button id="btn-close-share" class="text-[var(--muted-foreground)] hover:text-[var(--foreground)] p-1 cursor-pointer" aria-label="Close">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="rounded-xl overflow-hidden border border-[var(--border)]">
+        <canvas id="share-canvas" width="800" height="500" class="w-full h-auto block"></canvas>
+      </div>
+      <div class="grid grid-cols-2 gap-2.5">
+        <button id="btn-download-card" class="px-3.5 py-2.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">
+          Download PNG Card
+        </button>
+        <button id="btn-copy-summary" class="px-3.5 py-2.5 rounded-lg text-xs font-semibold bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">
+          Copy for WhatsApp / X
+        </button>
+      </div>
+      <p id="copy-toast" class="text-xs text-[var(--success)] text-center hidden font-medium">Copied! Ready to paste on WhatsApp, X, or Facebook.</p>
+    </div>
+  </div>
+
+  <!-- Footer Attribution -->
+  <footer class="max-w-6xl mx-auto px-4 sm:px-6 py-6 mt-4 border-t border-[var(--border)] text-xs text-[var(--muted-foreground)] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+    <p>
+      Built with verified public data: <strong>GBoS</strong> (Nov 2026 CPI), <strong>CBG</strong> (Dec 22, 2026 FX), <strong>PURA</strong> (2026 electricity &amp; D75/GB data caps), <strong>GlobalPetrolPrices</strong> (Dec 21, 2026 fuel), <strong>Malagen</strong>, <strong>Foroyaa</strong>, <strong>Africell</strong> &amp; <strong>Comium</strong>.
+    </p>
+    <p class="shrink-0">DalasiWatch GM · Open Civic Tool</p>
+  </footer>
+
+  <script>
+    // ==================== VERIFIED 2026 GAMBIA DATA ====================
+    const CBG_RATES = { USD: 72.78, EUR: 83.81, GBP: 95.89, CHF: 87.31 };
+    const SOLAR_TOWNS = {
+      Banjul: 5.6,
+      Serrekunda: 5.6,
+      Brikama: 5.7,
+      Farafenni: 5.9,
+      Basse: 6.0
+    };
+
+    const APPLIANCES = [
+      { id: 'fridge', name: 'Fridge / Freezer', watts: 150, hours: 16, saverHours: 14, note: 'Cycles on/off' },
+      { id: 'fan', name: 'Standing Fans (×2)', watts: 110, hours: 10, saverHours: 7, note: '55W each' },
+      { id: 'lights', name: 'LED Lights (×6)', watts: 60, hours: 6, saverHours: 5, note: '10W LED bulbs' },
+      { id: 'tv', name: 'TV + Decoder', watts: 95, hours: 6, saverHours: 4, note: 'Living room' },
+      { id: 'iron', name: 'Electric Iron', watts: 1200, hours: 0.7, saverHours: 0.3, note: 'Big heat spike' },
+      { id: 'kettle', name: 'Electric Kettle', watts: 1500, hours: 0.4, saverHours: 0.15, note: 'Use gas if possible' },
+      { id: 'ac', name: 'Air Conditioner (1HP)', watts: 1000, hours: 0, saverHours: 0, note: 'Try 2 hrs at night' },
+      { id: 'pump', name: 'Water Pump', watts: 750, hours: 0.5, saverHours: 0.35, note: 'Borehole/tank fill' }
+    ];
+
+    const ROUTES = [
+      { id: 'serrekunda_banjul', name: 'Serrekunda ↔ Banjul', km: 14, base2025: 20, charter: 'D350–450', note: 'Major daily commuter corridor via Denton Bridge.' },
+      { id: 'serrekunda_brikama', name: 'Serrekunda ↔ Brikama', km: 22, base2025: 35, charter: 'D500–650', note: 'High-volume Kombo corridor; fares often split into 2 legs.' },
+      { id: 'serrekunda_bakau', name: 'Serrekunda ↔ Bakau', km: 7, base2025: 15, charter: 'D200–300', note: 'Short shared ride along Kairaba/Garba Jahumpa.' },
+      { id: 'airport_kololi', name: 'Airport ↔ Kololi / Senegambia', km: 21, base2025: 50, charter: 'D1,000–1,300', note: 'Tourist taxi charters are negotiable; agree before boarding.' },
+      { id: 'airport_banjul', name: 'Airport ↔ Banjul', km: 27, base2025: 60, charter: 'D1,400–1,600', note: 'Standard yellow cab charter benchmark.' },
+      { id: 'short_local', name: 'Short Local Hop (Town Trip)', km: 4, base2025: 10, charter: 'D150–200', note: 'Adjusted +D5 in April 2026 GBA transport update.' },
+      { id: 'banjul_farafenni', name: 'Banjul ↔ Farafenni (North Bank)', km: 115, base2025: 250, charter: 'D3,000+', note: 'Long-distance van/bus corridor; ferry/bridge fees apply.' },
+      { id: 'banjul_basse', name: 'Banjul ↔ Basse (URR)', km: 360, base2025: 650, charter: 'Negotiable', note: 'Full-day upcountry route; sensitive to diesel spikes.' }
+    ];
+
+    const BUNDLES = [
+      { op: 'Comium', plan: 'Speed Mega 600 (5 Mbps)', gb: 600, price: 2280, days: 30, note: '30d · Speed cap' },
+      { op: 'Comium', plan: 'Speed Mega 800 (7 Mbps)', gb: 800, price: 3325, days: 30, note: '30d · Speed cap' },
+      { op: 'Comium', plan: 'Speed Mega 250 (4 Mbps)', gb: 250, price: 1900, days: 30, note: '30d · Speed cap' },
+      { op: 'Comium', plan: 'Speed Mega 150 (3 Mbps)', gb: 150, price: 1500, days: 30, note: '30d · Speed cap' },
+      { op: 'Comium', plan: 'Speed Mega 100 (3 Mbps)', gb: 100, price: 1200, days: 30, note: '30d · Speed cap' },
+      { op: 'Comium', plan: 'Speed Mega 50 (3 Mbps)', gb: 50, price: 750, days: 30, note: '30d · Speed cap' },
+      { op: 'Africell', plan: 'Cheaper Data 3 GB', gb: 3, price: 125, days: 45, note: 'Best small value' },
+      { op: 'Africell', plan: 'Cheaper Data 13 GB', gb: 13, price: 550, days: 60, note: '60d validity' },
+      { op: 'Africell', plan: 'Cheaper Data 20 GB', gb: 20, price: 850, days: 60, note: '60d validity' },
+      { op: 'Africell', plan: 'Cheaper Data 8 GB', gb: 8, price: 375, days: 60, note: '60d validity' },
+      { op: 'Comium', plan: 'Mega 20', gb: 20, price: 1000, days: 60, note: '60d validity' },
+      { op: 'Comium', plan: 'Mega 30', gb: 30, price: 1500, days: 60, note: '60d validity' },
+      { op: 'Africell', plan: 'Cheaper Data 1.5 GB', gb: 1.5, price: 90, days: 45, note: '45d validity' },
+      { op: 'Comium', plan: 'Jahass D50 (+40m voice)', gb: 0.6, price: 50, days: 7, note: 'Voice+data combo' },
+      { op: 'Comium', plan: 'Jahass D1000 (+1500m)', gb: 11.5, price: 1000, days: 7, note: 'Voice+data combo' },
+      { op: 'Africell', plan: 'Cheaper Data 500 MB', gb: 0.5, price: 45, days: 30, note: 'Small pack > cap' },
+      { op: 'Africell', plan: 'Legacy List 1 GB*', gb: 1, price: 130, days: 45, note: 'Old pre-reform page' }
+    ];
+
+    const BASKET_DEFAULTS = [
+      { id: 'rice', name: 'Rice (50kg bag)', qty: 1, unitPrice: 1700, source: 'Jah Oil retail ref.' },
+      { id: 'oil', name: 'Cooking Oil (5L)', qty: 1, unitPrice: 750, source: 'Est. market avg' },
+      { id: 'sugar', name: 'Sugar (10kg share)', qty: 1, unitPrice: 550, source: 'Est. market avg' },
+      { id: 'produce', name: 'Onions, Tomatoes & Fish', qty: 4, unitPrice: 900, source: 'Weekly estimate' },
+      { id: 'gas', name: 'Cooking Gas / Charcoal', qty: 1, unitPrice: 800, source: 'Monthly estimate' },
+      { id: 'transport', name: 'Daily Commute (22 days)', qty: 22, unitPrice: 50, source: 'GBA round-trip est.' },
+      { id: 'data', name: 'Mobile Data (13–20 GB)', qty: 1, unitPrice: 550, source: 'Africell 13GB ref.' },
+      { id: 'water', name: 'NAWEC Water Bill', qty: 1, unitPrice: 350, source: 'Monthly estimate' }
+    ];
+
+    // State
+    let state = {
+      tariff: 13.85,
+      cpBudget: 1500,
+      monthlyCashpower: 0,
+      monthlyBasket: 0,
+      monthlyFxLossGmd: 0,
+      saverMode: false,
+      opFilter: 'all'
+    };
+
+    const fmtD = (n) => 'D' + Math.round(n).toLocaleString('en-US');
+    const fmtD2 = (n) => 'D' + Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+    // ==================== TAB NAVIGATION ====================
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+    function switchTab(id) {
+      tabButtons.forEach(b => b.setAttribute('aria-selected', b.dataset.tab === id ? 'true' : 'false'));
+      tabPanels.forEach(p => {
+        if (p.id === `tab-${id}`) p.classList.remove('hidden');
+        else p.classList.add('hidden');
+      });
+    }
+    tabButtons.forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+    document.querySelectorAll('[data-jump]').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.jump)));
+
+    // ==================== SVG CHARTS ====================
+    function renderPulseChart() {
+      const container = document.getElementById('pulse-chart');
+      const items = [
+        { label: 'Diesel (per L)', before: 84.6, after: 120.0, tag: '+41.8%', bad: true },
+        { label: 'Petrol (per L)', before: 81.5, after: 109.8, tag: '+34.7%', bad: true },
+        { label: 'Data Cap (per GB)', before: 130.0, after: 75.0, tag: '-42.3%', bad: false }
+      ];
+      const maxVal = 140;
+      const barW = 240;
+      const rows = items.map((d, i) => {
+        const y = i * 56 + 18;
+        const w1 = (d.before / maxVal) * barW;
+        const w2 = (d.after / maxVal) * barW;
+        const color = d.bad ? 'var(--error)' : 'var(--success)';
+        return `
+          <g transform="translate(0, ${y})">
+            <text x="0" y="12" fill="var(--foreground)" font-size="12" font-weight="600">${d.label}</text>
+            <rect x="135" y="0" width="${w1.toFixed(1)}" height="12" rx="4" fill="var(--muted-foreground)" opacity="0.35"></rect>
+            <text x="${(142 + w1).toFixed(1)}" y="10" fill="var(--muted-foreground)" font-size="12">D${d.before.toFixed(2)} (before)</text>
+            <rect x="135" y="18" width="${w2.toFixed(1)}" height="14" rx="4" fill="${color}"></rect>
+            <text x="${(142 + w2).toFixed(1)}" y="29" fill="var(--foreground)" font-size="12" font-weight="700">D${d.after.toFixed(2)} (${d.tag})</text>
+          </g>
+        `;
+      }).join('');
+      container.innerHTML = `
+        <svg viewBox="0 0 540 190" class="w-full max-w-[560px] h-auto" role="img" aria-label="Price comparison before and after 2026 changes">
+          ${rows}
+        </svg>
+      `;
+    }
+
+    function renderFuelChart() {
+      const container = document.getElementById('fuel-chart');
+      const bars = [
+        { label: 'Petrol (Oct 2022)', val: 77.89, color: 'var(--chart-3)' },
+        { label: 'Petrol (Jan 2026)', val: 81.50, color: 'var(--muted-foreground)' },
+        { label: 'Petrol (Dec 2026)', val: 109.80, color: 'var(--warning)' },
+        { label: 'Diesel (Oct 2022)', val: 73.00, color: 'var(--chart-3)' },
+        { label: 'Diesel (Jan 2026)', val: 84.60, color: 'var(--muted-foreground)' },
+        { label: 'Diesel (Dec 2026)', val: 120.00, color: 'var(--error)' }
+      ];
+      const maxVal = 135;
+      const svgRows = bars.map((b, i) => {
+        const y = i * 34 + 12;
+        const w = (b.val / maxVal) * 280;
+        return `
+          <g transform="translate(0, ${y})">
+            <text x="0" y="16" fill="var(--foreground)" font-size="12">${b.label}</text>
+            <rect x="135" y="4" width="${w.toFixed(1)}" height="18" rx="4" fill="${b.color}" opacity="${i % 3 === 0 ? '0.6' : '1'}"></rect>
+            <text x="${(143 + w).toFixed(1)}" y="17" fill="var(--foreground)" font-size="12" font-weight="700">D${b.val.toFixed(2)}/L</text>
+          </g>
+        `;
+      }).join('');
+      container.innerHTML = `
+        <svg viewBox="0 0 510 220" class="w-full h-auto" role="img" aria-label="Gambia petrol and diesel price trend from 2022 to December 2026">
+          ${svgRows}
+        </svg>
+      `;
+    }
+
+    // ==================== TAB 2: CASHPOWER LAB ====================
+    function renderAppliances() {
+      const wrap = document.getElementById('appliance-list');
+      wrap.innerHTML = APPLIANCES.map(a => `
+        <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <p class="text-xs font-semibold">${a.name}</p>
+              <p class="text-xs text-[var(--muted-foreground)]">${a.watts}W · ${a.note}</p>
+            </div>
+            <span id="app-cost-${a.id}" class="text-xs font-bold tabular-nums text-[var(--primary)]">D0/mo</span>
+          </div>
+          <div class="flex items-center gap-2 text-xs">
+            <input type="range" min="0" max="24" step="${a.watts >= 750 ? '0.1' : '1'}" value="${a.hours}" data-app-id="${a.id}" class="app-slider flex-1" />
+            <span id="app-hrs-${a.id}" class="w-12 text-right font-mono tabular-nums text-[var(--muted-foreground)]">${a.hours}h/d</span>
+          </div>
+        </div>
+      `).join('');
+
+      wrap.querySelectorAll('.app-slider').forEach(slider => {
+        slider.addEventListener('input', (e) => {
+          const item = APPLIANCES.find(x => x.id === e.target.dataset.appId);
+          item.hours = parseFloat(e.target.value);
+          state.saverMode = false;
+          document.getElementById('btn-cp-saver').textContent = 'Try Saver Mode';
+          updateCashpower();
+        });
+      });
+    }
+
+    function updateCashpower() {
+      state.tariff = parseFloat(document.getElementById('cp-tariff').value);
+      state.cpBudget = Math.max(0, parseFloat(document.getElementById('cp-budget').value) || 0);
+
+      let totalDailyKwh = 0;
+      const breakdown = APPLIANCES.map(a => {
+        const dailyKwh = (a.watts * a.hours) / 1000;
+        const monthlyCost = dailyKwh * 30 * state.tariff;
+        totalDailyKwh += dailyKwh;
+        document.getElementById(`app-hrs-${a.id}`).textContent = (a.hours % 1 === 0 ? a.hours : a.hours.toFixed(1)) + 'h/d';
+        document.getElementById(`app-cost-${a.id}`).textContent = fmtD(monthlyCost) + '/mo';
+        return { name: a.name, monthlyCost, dailyKwh };
+      }).sort((a, b) => b.monthlyCost - a.monthlyCost);
+
+      const unitsBought = state.cpBudget / state.tariff;
+      const daysLast = totalDailyKwh > 0 ? unitsBought / totalDailyKwh : 0;
+      const dailyCost = totalDailyKwh * state.tariff;
+      const monthlyCost = dailyCost * 30;
+      state.monthlyCashpower = monthlyCost;
+
+      document.getElementById('cp-units').textContent = unitsBought.toFixed(1) + ' kWh';
+      document.getElementById('cp-days').textContent = totalDailyKwh > 0 ? daysLast.toFixed(1) + ' days' : '∞';
+      document.getElementById('cp-daily-cost').textContent = fmtD(dailyCost) + ' / day';
+      document.getElementById('cp-monthly-cost').textContent = fmtD(monthlyCost) + ' / mo';
+
+      const top = breakdown[0];
+      document.getElementById('cp-top-drain').textContent = top && top.monthlyCost > 0
+        ? `Top drain: ${top.name} (${fmtD(top.monthlyCost)}/mo)`
+        : 'Top drain: None active';
+
+      // Horizontal stacked bars
+      const chart = document.getElementById('cp-breakdown-chart');
+      const active = breakdown.filter(x => x.monthlyCost > 0).slice(0, 5);
+      if (!active.length || monthlyCost <= 0) {
+        chart.innerHTML = `<p class="text-xs text-[var(--muted-foreground)]">Move a slider above to see your appliance breakdown.</p>`;
+      } else {
+        chart.innerHTML = active.map((x, idx) => {
+          const pct = Math.max(2, (x.monthlyCost / monthlyCost) * 100);
+          return `
+            <div class="flex items-center gap-2 text-xs mb-1.5">
+              <span class="w-32 truncate text-[var(--muted-foreground)]">${x.name}</span>
+              <div class="flex-1 h-2.5 rounded-full bg-[var(--background)] overflow-hidden">
+                <div class="h-full rounded-full" style="width:${pct.toFixed(1)}%; background: var(--chart-${(idx % 6) + 1});"></div>
+              </div>
+              <span class="w-16 text-right font-mono tabular-nums">${pct.toFixed(0)}%</span>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Solar estimator (uses live Open-Meteo town irradiance when synced)
+      const solarTown = document.getElementById('solar-town')?.value || 'Banjul';
+      const peakSun = SOLAR_TOWNS[solarTown] || 5.6;
+      const solarPct = parseInt(document.getElementById('solar-pct').value, 10);
+      document.getElementById('solar-pct-label').textContent = solarPct + '%';
+      const targetDailyKwh = totalDailyKwh * (solarPct / 100);
+      const sysKwp = Math.max(0.5, targetDailyKwh / (peakSun * 0.78));
+      const sysCost = sysKwp * 72000;
+      const monthlySaved = monthlyCost * (solarPct / 100);
+      const paybackYears = monthlySaved > 0 ? sysCost / (monthlySaved * 12) : 0;
+
+      document.getElementById('solar-size').textContent = sysKwp.toFixed(1) + ' kWp';
+      document.getElementById('solar-cost').textContent = fmtD(sysCost);
+      document.getElementById('solar-savings').textContent = fmtD(monthlySaved) + '/mo';
+      document.getElementById('solar-payback').textContent = paybackYears > 0 ? paybackYears.toFixed(1) + ' yrs' : '—';
+
+      updateSummary();
+    }
+
+    document.getElementById('cp-tariff').addEventListener('change', updateCashpower);
+    document.getElementById('cp-budget').addEventListener('input', updateCashpower);
+    document.getElementById('solar-pct').addEventListener('input', updateCashpower);
+    document.getElementById('solar-town').addEventListener('change', updateCashpower);
+    document.querySelectorAll('[data-cp-preset]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.getElementById('cp-budget').value = btn.dataset.cpPreset;
+        updateCashpower();
+      });
+    });
+    document.getElementById('btn-cp-saver').addEventListener('click', () => {
+      state.saverMode = !state.saverMode;
+      APPLIANCES.forEach(a => {
+        a.hours = state.saverMode ? a.saverHours : ({ fridge: 16, fan: 10, lights: 6, tv: 6, iron: 0.7, kettle: 0.4, ac: 0, pump: 0.5 }[a.id]);
+        const slider = document.querySelector(`[data-app-id="${a.id}"]`);
+        if (slider) slider.value = a.hours;
+      });
+      document.getElementById('btn-cp-saver').textContent = state.saverMode ? 'Reset Normal Usage' : 'Try Saver Mode';
+      updateCashpower();
+    });
+
+    // ==================== TAB 3: FUEL & FARE CHECK ====================
+    function renderFareTable() {
+      const tbody = document.getElementById('fare-table-body');
+      tbody.innerHTML = ROUTES.map(r => {
+        const fuelCost = (r.km / 11) * 120; // Diesel Dec 2026
+        return `
+          <tr class="hover:bg-[var(--background)]">
+            <td class="px-4 py-2.5 font-medium">${r.name}</td>
+            <td class="px-4 py-2.5 tabular-nums text-[var(--muted-foreground)]">${r.km} km</td>
+            <td class="px-4 py-2.5 tabular-nums font-semibold">D${r.base2025}</td>
+            <td class="px-4 py-2.5 text-[var(--muted-foreground)]">${r.charter}</td>
+            <td class="px-4 py-2.5 tabular-nums text-[var(--error)]">${fmtD(fuelCost)} (diesel)</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function updateFareCalc() {
+      const r = ROUTES.find(x => x.id === document.getElementById('fare-route').value);
+      const fuelPrice = parseFloat(document.getElementById('fare-fuel').value);
+      const eff = parseFloat(document.getElementById('fare-eff').value);
+      const pax = parseInt(document.getElementById('fare-pax').value, 10);
+      document.getElementById('fare-pax-label').textContent = pax;
+
+      const totalFuel = (r.km / eff) * fuelPrice;
+      const fuelPerPax = totalFuel / pax;
+      const jan2026Fuel = (r.km / eff) * (fuelPrice === 120 ? 84.6 : 81.5);
+      const fuelDeltaPerPax = (totalFuel - jan2026Fuel) / pax;
+      const fairEstimate = Math.ceil((r.base2025 + fuelDeltaPerPax) / 5) * 5;
+
+      document.getElementById('fare-fuel-cost').textContent = fmtD(totalFuel);
+      document.getElementById('fare-fuel-pax').textContent = fmtD(fuelPerPax);
+      document.getElementById('fare-base').textContent = 'D' + r.base2025;
+      document.getElementById('fare-fair').textContent = `~D${fairEstimate}`;
+      document.getElementById('fare-note').textContent = `${r.note} Fuel cost alone jumped +${fmtD(fuelDeltaPerPax)} per passenger since Jan 2026.`;
+    }
+    ['fare-route', 'fare-fuel', 'fare-eff', 'fare-pax'].forEach(id => {
+      document.getElementById(id).addEventListener('input', updateFareCalc);
+    });
+
+    // ==================== TAB 4: DATA & PURA CAP ====================
+    function updateDataChecker() {
+      const price = Math.max(0, parseFloat(document.getElementById('data-price').value) || 0);
+      const rawSize = Math.max(0.001, parseFloat(document.getElementById('data-size').value) || 1);
+      const unit = document.getElementById('data-unit').value;
+      const days = Math.max(1, parseInt(document.getElementById('data-days').value, 10) || 30);
+
+      const gb = unit === 'MB' ? rawSize / 1024 : rawSize;
+      const perGb = price / gb;
+      const badge = document.getElementById('data-verdict-badge');
+      const box = document.getElementById('data-verdict-box');
+      const detail = document.getElementById('data-verdict-detail');
+
+      document.getElementById('data-per-gb').innerHTML = `${fmtD2(perGb)}<span class="text-sm font-normal text-[var(--muted-foreground)]">/GB</span>`;
+
+      if (perGb <= 75) {
+        const below = 75 - perGb;
+        const vsOld = ((130 - perGb) / 130) * 100;
+        badge.textContent = 'COMPLIANT (≤ D75 CAP)';
+        badge.className = 'text-xs font-bold px-2.5 py-0.5 rounded-full bg-[var(--success)] text-white';
+        box.style.borderColor = 'var(--success)';
+        detail.textContent = `${fmtD2(below)}/GB below PURA's D75 ceiling (${vsOld.toFixed(0)}% cheaper than the old D130/GB rate). ${days <= 30 ? 'Remember: unused data rolls over if you resubscribe within 30 days.' : 'Great long-validity pack.'}`;
+      } else {
+        const over = perGb - 75;
+        badge.textContent = 'ABOVE D75/GB CAP';
+        badge.className = 'text-xs font-bold px-2.5 py-0.5 rounded-full bg-[var(--error)] text-white';
+        box.style.borderColor = 'var(--error)';
+        detail.textContent = `This works out to ${fmtD2(over)}/GB ABOVE PURA's D75/GB ceiling. Unless it includes voice minutes/social perks, check the ranked table for a cheaper pack.`;
+      }
+    }
+    ['data-price', 'data-size', 'data-unit', 'data-days'].forEach(id => {
+      document.getElementById(id).addEventListener('input', updateDataChecker);
+    });
+
+    function renderBundles() {
+      const tbody = document.getElementById('bundle-table-body');
+      const rows = BUNDLES
+        .filter(b => state.opFilter === 'all' || b.op === state.opFilter)
+        .map(b => ({ ...b, perGb: b.price / b.gb }))
+        .sort((a, b) => a.perGb - b.perGb);
+
+      tbody.innerHTML = rows.map(b => {
+        const ok = b.perGb <= 75;
+        const status = ok
+          ? `<span class="text-[var(--success)] font-semibold">✓ -D${(75 - b.perGb).toFixed(0)}</span>`
+          : `<span class="text-[var(--error)] font-semibold">↑ +D${(b.perGb - 75).toFixed(0)}</span>`;
+        const sizeStr = b.gb < 1 ? `${Math.round(b.gb * 1000)} MB` : `${b.gb} GB`;
+        return `
+          <tr class="hover:bg-[var(--background)]">
+            <td class="px-4 py-2.5">
+              <p class="font-semibold">${b.op} · ${b.plan}</p>
+              <p class="text-xs text-[var(--muted-foreground)]">${b.note}</p>
+            </td>
+            <td class="px-4 py-2.5 tabular-nums">${sizeStr}</td>
+            <td class="px-4 py-2.5 tabular-nums font-medium">D${b.price.toLocaleString()}</td>
+            <td class="px-4 py-2.5 tabular-nums text-[var(--muted-foreground)]">${b.days}d</td>
+            <td class="px-4 py-2.5 tabular-nums font-bold">D${b.perGb.toFixed(2)}</td>
+            <td class="px-4 py-2.5 tabular-nums">${status}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+    document.querySelectorAll('.op-filter').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.opFilter = btn.dataset.opFilter;
+        document.querySelectorAll('.op-filter').forEach(x => {
+          const active = x === btn;
+          x.className = active
+            ? 'op-filter px-2.5 py-1 rounded text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer'
+            : 'op-filter px-2.5 py-1 rounded text-xs font-medium bg-[var(--background)] border border-[var(--border)] cursor-pointer';
+        });
+        renderBundles();
+      });
+    });
+
+    // ==================== TAB 5: MARKET & DIASPORA ====================
+    function renderBasket() {
+      const wrap = document.getElementById('basket-items');
+      wrap.innerHTML = BASKET_DEFAULTS.map(item => `
+        <div class="flex items-center justify-between gap-2 p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs">
+          <div class="min-w-0 flex-1">
+            <p class="font-semibold truncate">${item.name}</p>
+            <p class="text-xs text-[var(--muted-foreground)]">${item.qty}× · ${item.source}</p>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <span class="text-[var(--muted-foreground)]">D</span>
+            <input type="number" min="0" step="10" value="${item.unitPrice}" data-basket-id="${item.id}" class="basket-input w-20 rounded border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] px-2 py-1 text-right font-mono tabular-nums text-xs" />
+          </div>
+        </div>
+      `).join('');
+      wrap.querySelectorAll('.basket-input').forEach(inp => {
+        inp.addEventListener('input', () => {
+          const item = BASKET_DEFAULTS.find(x => x.id === inp.dataset.basketId);
+          item.unitPrice = Math.max(0, parseFloat(inp.value) || 0);
+          updateBasket();
+        });
+      });
+    }
+
+    function updateBasket() {
+      const total = BASKET_DEFAULTS.reduce((sum, i) => sum + i.qty * i.unitPrice, 0);
+      state.monthlyBasket = total;
+      document.getElementById('basket-total').textContent = fmtD(total);
+      document.getElementById('basket-usd').textContent = '$' + Math.round(total / CBG_RATES.USD).toLocaleString();
+      document.getElementById('basket-gbp').textContent = '£' + Math.round(total / CBG_RATES.GBP).toLocaleString();
+      document.getElementById('basket-eur').textContent = '€' + Math.round(total / CBG_RATES.EUR).toLocaleString();
+      updateSummary();
+    }
+
+    function updateRemittance() {
+      const amt = Math.max(0, parseFloat(document.getElementById('remit-amount').value) || 0);
+      const cur = document.getElementById('remit-currency').value;
+      const markupPct = parseFloat(document.getElementById('remit-markup').value);
+      const fee = Math.max(0, parseFloat(document.getElementById('remit-fee').value) || 0);
+      document.getElementById('remit-markup-label').textContent = markupPct.toFixed(1) + '%';
+
+      const midRate = CBG_RATES[cur];
+      const providerRate = midRate * (1 - markupPct / 100);
+      const officialGmd = amt * midRate;
+      const receivedGmd = amt * providerRate;
+      const feeGmd = fee * midRate;
+      const totalLostGmd = (officialGmd - receivedGmd) + feeGmd;
+      state.monthlyFxLossGmd = totalLostGmd;
+
+      const riceBagsLost = totalLostGmd / 1700;
+      const kwhLost = totalLostGmd / 13.85;
+      const riceBagsBought = receivedGmd / 1700;
+      const kwhBought = receivedGmd / 13.85;
+
+      document.getElementById('remit-official').textContent = fmtD(officialGmd);
+      document.getElementById('remit-received').textContent = fmtD(receivedGmd);
+      document.getElementById('remit-lost').textContent = fmtD(totalLostGmd);
+      document.getElementById('remit-equivalent').textContent =
+        `That hidden loss alone equals ${riceBagsLost.toFixed(1)} bags of 50kg rice or ${Math.round(kwhLost)} kWh of Cashpower.`;
+      document.getElementById('remit-purchasing').textContent =
+        ` ~${riceBagsBought.toFixed(1)} bags of rice (D1,700) OR ~${Math.round(kwhBought).toLocaleString()} kWh of Cashpower.`;
+
+      updateSummary();
+    }
+    ['remit-amount', 'remit-currency', 'remit-markup', 'remit-fee'].forEach(id => {
+      document.getElementById(id).addEventListener('input', updateRemittance);
+    });
+
+    // ==================== GLOBAL SUMMARY & SHAREABLE CARD ====================
+    function updateSummary() {
+      document.getElementById('summary-cashpower').textContent = fmtD(state.monthlyCashpower) + '/mo';
+      document.getElementById('summary-basket').textContent = fmtD(state.monthlyBasket) + '/mo';
+      document.getElementById('summary-fx-loss').textContent = fmtD(state.monthlyFxLossGmd) + '/mo';
+      document.getElementById('summary-total').textContent = fmtD(state.monthlyCashpower + state.monthlyBasket) + '/mo';
+    }
+
+    function drawShareCard() {
+      const canvas = document.getElementById('share-canvas');
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width, H = canvas.height;
+
+      // Crisp dark-editorial card background for maximum social contrast
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(0, 0, W, H);
+
+      // Gambia flag top bar
+      ctx.fillStyle = '#ce1126'; ctx.fillRect(0, 0, W * 0.30, 10);
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(W * 0.30, 0, W * 0.05, 10);
+      ctx.fillStyle = '#0c1c8c'; ctx.fillRect(W * 0.35, 0, W * 0.30, 10);
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(W * 0.65, 0, W * 0.05, 10);
+      ctx.fillStyle = '#3a7728'; ctx.fillRect(W * 0.70, 0, W * 0.30, 10);
+
+      // Title
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 34px system-ui, -apple-system, sans-serif';
+      ctx.fillText('DalasiWatch GM', 48, 72);
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '18px system-ui, -apple-system, sans-serif';
+      ctx.fillText('My Gambia Cost-of-Living Reality Card · Dec 2026', 48, 104);
+
+      // 4 metric tiles
+      const total = state.monthlyCashpower + state.monthlyBasket;
+      const cards = [
+        { label: 'MONTHLY CASHPOWER', val: fmtD(state.monthlyCashpower), sub: '@ D13.85/kWh PURA Tariff', color: '#38bdf8' },
+        { label: 'MONTHLY MARKET BASKET', val: fmtD(state.monthlyBasket), sub: 'Food, Gas, Water & Commute', color: '#4ade80' },
+        { label: 'COMBINED MONTHLY TOTAL', val: fmtD(total), sub: `≈ $${Math.round(total / CBG_RATES.USD)} USD / £${Math.round(total / CBG_RATES.GBP)} GBP`, color: '#facc15' },
+        { label: 'HIDDEN FX TRANSFER LOSS', val: fmtD(state.monthlyFxLossGmd), sub: `vs. CBG Official Rates (Dec '26)`, color: '#f87171' }
+      ];
+
+      cards.forEach((c, i) => {
+        const col = i % 2;
+        const row = Math.floor(i / 2);
+        const x = 48 + col * 362;
+        const y = 140 + row * 136;
+        ctx.fillStyle = '#1e293b';
+        ctx.beginPath();
+        ctx.roundRect(x, y, 342, 116, 14);
+        ctx.fill();
+
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = 'bold 13px system-ui, -apple-system, sans-serif';
+        ctx.fillText(c.label, x + 22, y + 32);
+
+        ctx.fillStyle = c.color;
+        ctx.font = 'bold 36px system-ui, -apple-system, sans-serif';
+        ctx.fillText(c.val, x + 22, y + 76);
+
+        ctx.fillStyle = '#cbd5e1';
+        ctx.font = '14px system-ui, -apple-system, sans-serif';
+        ctx.fillText(c.sub, x + 22, y + 100);
+      });
+
+      // Footer
+      ctx.fillStyle = '#64748b';
+      ctx.font = '14px system-ui, -apple-system, sans-serif';
+      ctx.fillText('Petrol D109.80/L · Diesel D120.00/L · Data Cap D75/GB · CPI 188.45 (Nov \'26)', 48, 444);
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = 'bold 14px system-ui, -apple-system, sans-serif';
+      ctx.fillText('Sources: GBoS · CBG · PURA · GlobalPetrolPrices', 48, 470);
+    }
+
+    const modal = document.getElementById('share-modal');
+    document.getElementById('btn-open-share').addEventListener('click', () => {
+      drawShareCard();
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    });
+    document.getElementById('btn-close-share').addEventListener('click', () => {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    });
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    });
+    document.getElementById('btn-download-card').addEventListener('click', () => {
+      const link = document.createElement('a');
+      link.download = 'dalasiwatch-gm-reality-card.png';
+      link.href = document.getElementById('share-canvas').toDataURL('image/png');
+      link.click();
+    });
+    document.getElementById('btn-copy-summary').addEventListener('click', async () => {
+      const total = state.monthlyCashpower + state.monthlyBasket;
+      const text =
+        `🇬🇲 My DalasiWatch GM Reality Check (Dec 2026):\n` +
+        `⚡ Monthly Cashpower: ${fmtD(state.monthlyCashpower)} (@ D13.85/kWh)\n` +
+        `🍚 Market Basket + Commute: ${fmtD(state.monthlyBasket)}\n` +
+        `📊 Combined Outflow: ${fmtD(total)}/mo (~$${Math.round(total / CBG_RATES.USD)} USD)\n` +
+        `💸 Remittance FX Loss: ${fmtD(state.monthlyFxLossGmd)}\n\n` +
+        `Dec '26 Refs: Diesel D120/L | Petrol D109.80/L | Data Cap D75/GB | CBG $1=D72.78`;
+      try {
+        await navigator.clipboard.writeText(text);
+        const toast = document.getElementById('copy-toast');
+        toast.classList.remove('hidden');
+        setTimeout(() => toast.classList.add('hidden'), 2500);
+      } catch (_) {}
+    });
+
+    // Theme-change redraw hook
+    window.addEventListener('themechange', () => {
+      renderPulseChart();
+      renderFuelChart();
+    });
+
+    // ==================== LIVE STATIC JSON SYNC ====================
+    async function loadLiveData() {
+      try {
+        const res = await fetch('./data/latest.json', { cache: 'no-store' });
+        if (!res.ok) return;
+        const live = await res.json();
+
+        // Update FX rates from CBG / open.er-api.com
+        if (live.fx_official && live.fx_official.rates) {
+          Object.assign(CBG_RATES, live.fx_official.rates);
+        }
+
+        // Update live Open-Meteo solar peak sun hours per town
+        if (live.solar && live.solar.towns) {
+          for (const [town, info] of Object.entries(live.solar.towns)) {
+            if (info && typeof info.peak_sun_hours === 'number') {
+              SOLAR_TOWNS[town] = info.peak_sun_hours;
+            }
+          }
+        }
+
+        // Update header live badge
+        const badge = document.getElementById('live-badge');
+        if (badge && live.metadata && live.metadata.last_updated) {
+          const day = String(live.metadata.last_updated).slice(0, 10);
+          badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-[var(--success)]"></span> Live Sync: ${day}`;
+        }
+
+        // Re-render dependent views with fresh data
+        updateCashpower();
+        updateBasket();
+        updateRemittance();
+      } catch (_) {
+        // Offline or file:// preview — gracefully stays on built-in Dec 2026 snapshot
+      }
+    }
+
+    // ==================== INITIALIZE ====================
+    renderPulseChart();
+    renderFuelChart();
+    renderAppliances();
+    updateCashpower();
+    renderFareTable();
+    updateFareCalc();
+    updateDataChecker();
+    renderBundles();
+    renderBasket();
+    updateBasket();
+    updateRemittance();
+    loadLiveData();
+  </script>
+</body>
+</html>

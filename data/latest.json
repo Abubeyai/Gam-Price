@@ -1,0 +1,108 @@
+{
+  "metadata": {
+    "last_updated": "2026-12-24T13:11:34Z",
+    "sources": {
+      "gbos": "https://www.gbosdata.org/",
+      "cbg": "https://www.cbg.gm/indicative-exchange-rates-latest",
+      "pura_telecom": "https://www.askanwi.com/feature-publications/pura-set-to-suspend-data-price-floor-and-introduce-price-ceiling-in-2026",
+      "pura_electricity": "https://malagen.org/factchecking/fact-check-did-nawec-increase-cashpower-tariffs-because-of-the-fuel-crisis/",
+      "fuel": "https://www.globalpetrolprices.com/Gambia/diesel_prices/",
+      "wfp_hdx": "https://data.humdata.org/dataset/wfp-food-prices-for-gambia"
+    },
+    "wfp_latest_csv_url": "https://data.humdata.org/dataset/ff621ab5-41f7-4caf-8bfa-b9becbe6d934/resource/943c8f83-2df2-47fa-be96-1ac30f28a225/download/wfp_food_prices_gmb.csv",
+    "wfp_last_modified": "2026-11-05T20:56:39.218342",
+    "sync_status": {
+      "fx": "cbg:4",
+      "solar": "baseline",
+      "wfp": "hdx:ok"
+    }
+  },
+  "fx_official": {
+    "as_of": "2026-12-24",
+    "source": "CBG Daily Valuation (live sync)",
+    "rates": {
+      "USD": 72.6,
+      "EUR": 83.9,
+      "GBP": 96.09,
+      "CHF": 83.79
+    }
+  },
+  "macro": {
+    "cpi_overall": 188.45,
+    "cpi_food": 210.32,
+    "cpi_non_food": 163.81,
+    "inflation_pct": 6.3,
+    "as_of": "November 2026",
+    "base": "Jan 2020 = 100"
+  },
+  "fuel": {
+    "as_of": "2026-12-21",
+    "source": "GlobalPetrolPrices / Ministry of Petroleum",
+    "petrol_gmd": 109.8,
+    "diesel_gmd": 120.0,
+    "jan_2026_petrol_gmd": 81.5,
+    "jan_2026_diesel_gmd": 84.6
+  },
+  "electricity": {
+    "as_of": "2026",
+    "source": "PURA Published Tariff Schedule",
+    "tariffs": {
+      "domestic_prepaid": 13.85,
+      "domestic_credit_avg": 14.65,
+      "agriculture": 13.89,
+      "commercial": 14.9,
+      "hotel_industrial": 15.9,
+      "government": 16.2
+    }
+  },
+  "telecom": {
+    "as_of": "2026",
+    "cap_per_gb_gmd": 75.0,
+    "old_rate_per_gb_gmd": 130.0,
+    "on_net_voice_cap_gmd": 2.4,
+    "rollover_days": 30
+  },
+  "commodities": {
+    "rice_50kg_retail_gmd": 1700,
+    "rice_50kg_wholesale_gmd": 1650,
+    "cement_bag_gmd": 415,
+    "as_of": "Jan 2026 (Jah Oil ref.)"
+  },
+  "solar": {
+    "as_of": "2026-12-24",
+    "source": "Climate baseline (Open-Meteo updates live)",
+    "towns": {
+      "Banjul": {
+        "lat": 13.4549,
+        "lon": -16.579,
+        "peak_sun_hours": 5.6,
+        "temp_c": 29.0
+      },
+      "Serrekunda": {
+        "lat": 13.4383,
+        "lon": -16.6781,
+        "peak_sun_hours": 5.6,
+        "temp_c": 29.0
+      },
+      "Brikama": {
+        "lat": 13.2714,
+        "lon": -16.6494,
+        "peak_sun_hours": 5.7,
+        "temp_c": 30.0
+      },
+      "Farafenni": {
+        "lat": 13.5667,
+        "lon": -15.6,
+        "peak_sun_hours": 5.9,
+        "temp_c": 32.0
+      },
+      "Basse": {
+        "lat": 13.3099,
+        "lon": -14.2137,
+        "peak_sun_hours": 6.0,
+        "temp_c": 34.0
+      }
+    }
+  },
+  "wfp_market_prices": []
+}
