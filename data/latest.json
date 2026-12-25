@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "last_updated": "2026-12-24T13:11:34Z",
+    "last_updated": "2026-12-25T13:09:44Z",
     "sources": {
       "gbos": "https://www.gbosdata.org/",
       "cbg": "https://www.cbg.gm/indicative-exchange-rates-latest",
@@ -13,12 +13,12 @@
     "wfp_last_modified": "2026-11-05T20:56:39.218342",
     "sync_status": {
       "fx": "cbg:4",
-      "solar": "baseline",
+      "solar": "open-meteo:5/5",
       "wfp": "hdx:ok"
     }
   },
   "fx_official": {
-    "as_of": "2026-12-24",
+    "as_of": "2026-12-25",
     "source": "CBG Daily Valuation (live sync)",
     "rates": {
       "USD": 72.6,
@@ -69,38 +69,38 @@
     "as_of": "Jan 2026 (Jah Oil ref.)"
   },
   "solar": {
-    "as_of": "2026-12-24",
-    "source": "Climate baseline (Open-Meteo updates live)",
+    "as_of": "2026-12-25",
+    "source": "Open-Meteo 7-day solar avg (live sync)",
     "towns": {
       "Banjul": {
         "lat": 13.4549,
         "lon": -16.579,
-        "peak_sun_hours": 5.6,
-        "temp_c": 29.0
+        "peak_sun_hours": 5.28,
+        "temp_c": 32.4
       },
       "Serrekunda": {
         "lat": 13.4383,
         "lon": -16.6781,
-        "peak_sun_hours": 5.6,
-        "temp_c": 29.0
+        "peak_sun_hours": 5.35,
+        "temp_c": 33.0
       },
       "Brikama": {
         "lat": 13.2714,
         "lon": -16.6494,
-        "peak_sun_hours": 5.7,
-        "temp_c": 30.0
+        "peak_sun_hours": 5.34,
+        "temp_c": 32.2
       },
       "Farafenni": {
         "lat": 13.5667,
         "lon": -15.6,
-        "peak_sun_hours": 5.9,
-        "temp_c": 32.0
+        "peak_sun_hours": 5.32,
+        "temp_c": 32.8
       },
       "Basse": {
         "lat": 13.3099,
         "lon": -14.2137,
-        "peak_sun_hours": 6.0,
-        "temp_c": 34.0
+        "peak_sun_hours": 5.24,
+        "temp_c": 33.4
       }
     }
   },
